@@ -7,8 +7,8 @@ const config = {
     entryPoints: {
         plugin: './src/Plugin.tsx'
     },
-    // todo: verify plugin type
-    pluginType: "CAPTURE",
+    // Convention for Capture plugins (the Capture app itself does not read it)
+    pluginType: "CAPTURE_FORM_FIELD",
 }
 
 module.exports = config

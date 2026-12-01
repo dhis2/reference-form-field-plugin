@@ -78,7 +78,7 @@ module.exports = {
     entryPoints: {
         plugin: './src/Plugin.tsx'
     },
-    pluginType: "CAPTURE",
+    pluginType: "CAPTURE_FORM_FIELD",
 }
 ```
 

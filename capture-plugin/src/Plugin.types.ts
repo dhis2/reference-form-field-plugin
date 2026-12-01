@@ -1,19 +1,26 @@
+// Props passed by the Capture app to a form field plugin.
+// Source of truth: dhis2/capture-app
+//   src/core_modules/capture-core/components/D2Form/FormFieldPlugin/FormFieldPlugin.types.ts
+// All keys are the plugin-side aliases configured in the Tracker Plugin
+// Configurator, not data element / attribute ids.
+
 type FieldMetadata = {
-    id: string
     name: string
     shortName: string
+    code: string
     formName: string
     disabled: boolean
     compulsory: boolean
     description: string
     type: string
-    optionSet: any
     displayInForms: boolean
     displayInReports: boolean
-    icon: any
-    unique: any
-    searchable: boolean | undefined
-    url: string | undefined
+    optionSet?: any
+    icon?: any
+    unique?: any
+    searchable?: boolean
+    url?: string
+    attributes?: Record<string, any>
 }
 
 export type FieldsMetadata = Record<string, FieldMetadata>
@@ -35,14 +42,15 @@ export type SetFieldValue = (values: SetFieldValueProps) => void
 type SetContextFieldValueProps = {
     fieldId: 'geometry' | 'occurredAt' | 'enrolledAt'
     value: any
-    options?: FieldValueOptions
 }
 
 export type IDataEntryPluginProps = {
+    orgUnitId: string
     values: Record<string, any>
     errors: Record<string, string[]>
     warnings: Record<string, string[]>
     formSubmitted: boolean
+    viewMode: boolean
     fieldsMetadata: FieldsMetadata
     setFieldValue: SetFieldValue
     setContextFieldValue: (values: SetContextFieldValueProps) => void
