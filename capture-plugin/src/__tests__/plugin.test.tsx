@@ -9,9 +9,9 @@ import * as generatePatientDrsId from '../lib/generatePatientDrsId'
 const mockSetFieldValue = jest.fn()
 
 const mockFieldMetadata = {
-    id: '',
     name: '',
     shortName: '',
+    code: '',
     formName: 'Patient DRS ID',
     disabled: false,
     compulsory: false,
@@ -31,8 +31,10 @@ const mockFieldsMetadata = {
 }
 
 const mockProps: IDataEntryPluginProps = {
+    orgUnitId: 'DiszpKrYNg8',
     fieldsMetadata: mockFieldsMetadata,
     formSubmitted: false,
+    viewMode: false,
     values: {},
     errors: {},
     warnings: {},
