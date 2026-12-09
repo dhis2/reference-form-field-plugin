@@ -17,11 +17,8 @@ const mockFieldMetadata = {
     compulsory: false,
     description: '',
     type: 'TEXT',
-    optionSet: '',
     displayInForms: true,
     displayInReports: true,
-    icon: '',
-    unique: '',
     searchable: true,
     url: '',
 }
@@ -31,7 +28,7 @@ const mockFieldsMetadata = {
 }
 
 const mockProps: IDataEntryPluginProps = {
-    orgUnitId: 'DiszpKrYNg8',
+    ownerOrgUnitId: 'DiszpKrYNg8',
     fieldsMetadata: mockFieldsMetadata,
     formSubmitted: false,
     viewMode: false,
